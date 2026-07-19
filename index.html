@@ -189,10 +189,15 @@
     }
 
     function plotPolygon(){
-      const input = document.getElementById('coordinates').value.trim();
+      let input = document.getElementById('coordinates').value.trim();
+
+input = input
+  .replace(/\r/g, "")
+  .replace(/-\s*\n/g, "- ")
+  .replace(/\n/g, " ");
       const name = document.getElementById('polygon-name').value.trim();
       try{
-        const segments = input.split(/\s*-\s*|\n/).map(s=>s.trim()).filter(Boolean);
+        const segments = input.split(/\s*-\s*/).map(s=>s.trim()).filter(Boolean);
         const coords = segments.map(seg=>{
           const dmsPair = seg.match(/(\d{2,3})(\d{2})(\d{2})?([NSEW])\s+(\d{2,3})(\d{2})(\d{2})?([NSEW])/);
           if(dmsPair){
